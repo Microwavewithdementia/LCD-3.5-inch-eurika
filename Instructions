@@ -1,0 +1,40 @@
+#fresh install of RPI OS bookworm (Expand file system -> reboot -> and then run sudo rpi-update)
+
+sudo raspi-config
+#Advanced -> change wayland to X11
+#Interface-> SPI - enable
+
+sudo nano /boot/firmware/config.txt
+#Add a "#" in front of the line "dtoverlay=vc4-kms-v3d"
+
+#add this line at the end of the file " dtoverlay=piscreen,speed=18000000,drm "
+#Reboot
+
+sudo apt-get install xserver-xorg-input-evdev
+sudo mv /usr/share/X11/xorg.conf.d/10-evdev.conf /usr/share/X11/xorg.conf.d/45-evdev.conf
+sudo nano /usr/share/X11/xorg.conf.d/45-evdev.conf
+
+#Add these lines at the end of the file
+Section "InputClass"
+
+Identifier "evdev touchscreen catchall"
+
+MatchIsTouchscreen "on"
+
+MatchDevicePath "/dev/input/event*"
+
+Driver "evdev"
+
+Option "InvertX" "false"
+
+Option "InvertY" "true"
+
+EndSection
+#NOTE: if the touch input is still not working correctly , then play around with Option "InvertX" "false", Option "InvertY" "true" in the step 7 untill you get the desired result.
+sudo reboot
+
+sudo touch /etc/X11/xorg.conf.d/99-calibration.conf
+sudo apt-get install xinput-calibrator
+sudo reboot
+
+DISPLAY=:0.0 xinput_calibrator
