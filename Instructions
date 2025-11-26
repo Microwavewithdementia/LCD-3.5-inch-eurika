@@ -38,3 +38,6 @@ sudo apt-get install xinput-calibrator
 sudo reboot
 
 DISPLAY=:0.0 xinput_calibrator
+
+https://flatpak.org/setup/Raspberry%20Pi%20OS
+https://flathub.org/de/apps/one.flipperzero.qFlipper
